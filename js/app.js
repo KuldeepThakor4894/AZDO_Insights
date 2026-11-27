@@ -58,7 +58,7 @@ window.BladeController = {
     // Set Header Data
     document.getElementById('bladeTitle').textContent = config.title || 'Resource Details';
     document.getElementById('bladeSubtitle').textContent = config.subtitle || 'Azure DevOps Telemetry';
-    
+
     if (config.iconSvg) {
       document.getElementById('bladeTitleIcon').innerHTML = config.iconSvg;
     }
@@ -71,7 +71,7 @@ window.BladeController = {
     // Show/Hide Tabs based on config
     const showStages = !!this.tabRenderers.stages;
     const showLogs = !!this.tabRenderers.logs;
-    
+
     document.getElementById('bladeTabStages')?.classList.toggle('hidden', !showStages);
     document.getElementById('bladeTabLogs')?.classList.toggle('hidden', !showLogs);
 
@@ -328,7 +328,7 @@ window.HubApp = {
 
   bindEvents() {
     const self = this;
-    
+
     // Sidebar toggle (collapse / expand)
     document.getElementById('btnToggleSidebar')?.addEventListener('click', () => {
       document.getElementById('appLayout')?.classList.toggle('sidebar-collapsed');
@@ -457,9 +457,9 @@ window.HubApp = {
     document.getElementById('btnDashSettings')?.addEventListener('click', () => self.showModal('Dashboard Settings: Connected to Azure DevOps Live REST API v7.1.'));
     document.getElementById('btnDashFullscreen')?.addEventListener('click', () => {
       if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
+        document.documentElement.requestFullscreen().catch(() => { });
       } else {
-        document.exitFullscreen().catch(() => {});
+        document.exitFullscreen().catch(() => { });
       }
     });
 
@@ -522,7 +522,7 @@ window.HubApp = {
     document.getElementById('screen-step1')?.classList.toggle('hidden', stepNumber !== 1);
     document.getElementById('screen-step2')?.classList.toggle('hidden', stepNumber !== 2);
     document.getElementById('screen-step3')?.classList.toggle('hidden', stepNumber !== 3);
-    
+
     if (stepNumber !== 3) {
       this.isOrgAdmin = false;
       this.currentUser = null;
@@ -885,7 +885,7 @@ window.HubApp = {
             const descData = await descRes.json();
             graphDescriptor = descData.value || '';
           }
-        } catch (_) {}
+        } catch (_) { }
       }
 
       return {
@@ -941,7 +941,7 @@ window.HubApp = {
               }
             }
           }
-        } catch (_) {}
+        } catch (_) { }
       }
     } catch (e) {
       console.warn('[Auth] Identities check notice:', e);
@@ -959,9 +959,9 @@ window.HubApp = {
           const dName = (g.displayName || '').trim().toLowerCase();
           const pName = (g.principalName || '').trim().toLowerCase();
           return dName === 'project collection administrators' ||
-                 dName === 'organization administrators' ||
-                 pName.endsWith('\\project collection administrators') ||
-                 pName.endsWith('\\organization administrators');
+            dName === 'organization administrators' ||
+            pName.endsWith('\\project collection administrators') ||
+            pName.endsWith('\\organization administrators');
         });
 
         if (pcaGroup && pcaGroup.descriptor) {
@@ -976,7 +976,7 @@ window.HubApp = {
                 const descData = await descRes.json();
                 userGraphDescriptor = descData.value || '';
               }
-            } catch (_) {}
+            } catch (_) { }
           }
 
           if (userGraphDescriptor) {
@@ -992,7 +992,7 @@ window.HubApp = {
                   return true;
                 }
               }
-            } catch (_) {}
+            } catch (_) { }
           }
 
           // 2b. Check downward from PCA group descriptor
@@ -1020,15 +1020,15 @@ window.HubApp = {
                     const uMail = (uData.mailAddress || uData.principalName || '').toLowerCase();
                     const uName = (uData.displayName || '').toLowerCase();
                     if ((user.email && uMail === user.email) ||
-                        (user.displayName && uName === user.displayName.toLowerCase())) {
+                      (user.displayName && uName === user.displayName.toLowerCase())) {
                       console.info(`[Auth] User ${user.displayName} verified as Organization Administrator via Graph PCA member match.`);
                       return true;
                     }
                   }
-                } catch (_) {}
+                } catch (_) { }
               }
             }
-          } catch (_) {}
+          } catch (_) { }
         }
       }
     } catch (e) {
@@ -1071,7 +1071,7 @@ window.HubApp = {
           return true;
         }
       }
-    } catch (_) {}
+    } catch (_) { }
 
     return false;
   },
@@ -1090,7 +1090,7 @@ window.HubApp = {
           const descData = await descRes.json();
           userGraphDescriptor = descData.value || '';
         }
-      } catch (_) {}
+      } catch (_) { }
     }
 
     if (userGraphDescriptor) {
@@ -1101,7 +1101,7 @@ window.HubApp = {
         if (upRes.ok) {
           const upData = await upRes.json();
           const containerDescriptors = (upData.value || []).map(m => m.containerDescriptor);
-          
+
           if (containerDescriptors.length > 0) {
             // Resolve project-scoped group names matching format [ProjectName]\GroupName
             await Promise.all(containerDescriptors.slice(0, 30).map(async (cDesc) => {
@@ -1117,7 +1117,7 @@ window.HubApp = {
                     authorizedNames.add(match[1].trim().toLowerCase());
                   }
                 }
-              } catch (_) {}
+              } catch (_) { }
             }));
           }
         }
@@ -1182,14 +1182,14 @@ window.HubApp = {
                   const mEmail = (id.uniqueName || id.mailAddress || '').toLowerCase();
                   const mName = (id.displayName || id.name || '').toLowerCase();
                   return (user.email && mEmail === user.email) ||
-                         (user.displayName && mName === user.displayName.toLowerCase()) ||
-                         (user.id && (id.id === user.id || m.id === user.id));
+                    (user.displayName && mName === user.displayName.toLowerCase()) ||
+                    (user.id && (id.id === user.id || m.id === user.id));
                 });
                 if (isMember) {
                   authorizedNames.add(p.name.trim().toLowerCase());
                   break;
                 }
-              } catch (_) {}
+              } catch (_) { }
             }
           }
         } catch (projErr) {
@@ -1233,7 +1233,7 @@ window.HubApp = {
 
     try {
       const auth = 'Basic ' + btoa(':' + pat);
-      
+
       // 1. Resolve Authenticated Identity
       this.currentUser = await this.getAuthenticatedUser(org, auth);
       const userName = this.currentUser?.displayName || 'User';
@@ -1281,7 +1281,7 @@ window.HubApp = {
 
       const orgCode = document.getElementById('portalOrgCode');
       if (orgCode) orgCode.textContent = `dev.azure.com/${org}`;
-      
+
       const connText = document.getElementById('suiteConnectionText');
       if (connText) {
         if (isOrgAdmin) {
@@ -1301,7 +1301,7 @@ window.HubApp = {
         this.setStatus(`Access Notice: No assigned project memberships found for ${userName}. Please contact your organization administrator to be added as a project member.`, 'warning');
       } else {
         this.setStatus(`Authenticated as ${userName}. Found ${projects.length} assigned project${projects.length === 1 ? '' : 's'}. Only projects provided to your account are accessible.`, 'success');
-        
+
         // If regular user belongs to only 1 project, auto-select it immediately for seamless UX
         if (projects.length === 1 && select) {
           select.value = projects[0].name;
@@ -1344,7 +1344,7 @@ window.HubApp = {
 
   async handleProjectSelect() {
     const project = document.getElementById('projectSelect')?.value || '';
-    
+
     // Security check: Verify project authorization before proceeding
     if (project && !this.isUserAuthorizedForProject(project)) {
       this.showModal(`Access Denied: You are not an authorized member of project "${project}". You only have permission to view projects you are assigned to.`);
@@ -1998,19 +1998,359 @@ window.HubApp = {
   },
 
   exportActiveCSV() {
-    const visibleTable = document.querySelector('#mainDashboard section:not(.hidden) table') || document.querySelector('#mainDashboard table');
-    if (!visibleTable) return;
-    let csv = [];
-    visibleTable.querySelectorAll('tr').forEach(row => {
-      let cols = [];
-      row.querySelectorAll('th, td').forEach(c => cols.push(`"${c.innerText.replace(/"/g, '""')}"`));
-      csv.push(cols.join(','));
-    });
-    const blob = new Blob([csv.join('\n')], { type: 'text/csv' });
+    const rawProject = document.getElementById('projectSelect')?.value || '';
+    const cleanProject = (rawProject || 'Organization').replace(/[^a-zA-Z0-9_-]/g, '_');
+    const timestamp = new Date().toISOString().slice(0, 10);
+    const view = this.currentView || 'repositories';
+
+    const toCsvRow = (arr) => arr.map(val => {
+      if (val === undefined || val === null) return '""';
+      const s = String(val);
+      return `"${s.replace(/"/g, '""')}"`;
+    }).join(',');
+
+    let headers = [];
+    let rows = [];
+    let entityName = 'records';
+    let defaultFilename = `AzureDevOps_Export_${cleanProject}_${timestamp}.csv`;
+
+    // 1. REPOSITORIES (BRANCHES) VIEW
+    if (view === 'repositories' && window.RepoModule) {
+      const list = window.RepoModule.filteredBranches || window.RepoModule.branches || [];
+      if (list.length > 0) {
+        headers = [
+          'BRANCH NAME',
+          'REPOSITORY NAME',
+          'LATEST COMMIT ID',
+          'LATEST COMMIT MESSAGE',
+          'COMMIT AUTHOR',
+          'COMMIT AUTHOR EMAIL',
+          'LAST UPDATED',
+          'BRANCH POLICY STATUS',
+          'BRANCH STATUS',
+          'IS DEFAULT',
+          'BRANCH URL',
+          'COMMIT URL'
+        ];
+        rows = list.map(b => [
+          b.branch || '',
+          b.repo || '',
+          b.commitId || '',
+          b.msg || '',
+          b.author || '',
+          b.authorEmail || '',
+          b.date ? `${b.date}${b.relativeDate ? ' (' + b.relativeDate + ')' : ''}` : 'N/A',
+          b.hasPolicy ? `${(b.policies || []).length} Policy Rules (${b.policySummary || ''})` : 'No Policy',
+          b.isStale ? 'Stale (>90d)' : 'Active',
+          b.isDefault ? 'Yes' : 'No',
+          b.url || '',
+          b.commitUrl || ''
+        ]);
+        entityName = 'branches';
+        defaultFilename = `AzureDevOps_Branches_${cleanProject}_${timestamp}.csv`;
+      }
+    }
+    // 2. BRANCH POLICIES VIEW
+    else if (view === 'policies' && window.RepoModule) {
+      const list = window.RepoModule.policies || [];
+      if (list.length > 0) {
+        headers = [
+          'PROJECT NAME',
+          'REPOSITORY NAME',
+          'BRANCH NAME',
+          'POLICY TYPE',
+          'POLICY ID',
+          'ENFORCEMENT',
+          'POLICY STATUS',
+          'MIN REVIEWER COUNT',
+          'REQUIRED BUILD VALIDATION',
+          'REQUIRED COMMENT RESOLUTION',
+          'LAST UPDATED'
+        ];
+        rows = list.map(p => [
+          p.project || rawProject || '',
+          p.repo || '',
+          p.branch || '',
+          p.policyType || '',
+          p.id ? String(p.id) : '',
+          p.isBlocking ? 'Blocking (Required)' : 'Optional (Advisory)',
+          p.isEnabled ? 'Active' : 'Inactive',
+          p.minReviewers !== undefined && p.minReviewers !== null ? String(p.minReviewers) : '-',
+          p.hasBuildValidation ? 'Required' : 'No',
+          p.requiresCommentResolution ? 'Required' : 'No',
+          p.lastUpdated || '-'
+        ]);
+        entityName = 'policies';
+        defaultFilename = `AzureDevOps_BranchPolicies_${cleanProject}_${timestamp}.csv`;
+      }
+    }
+    // 3. PULL REQUESTS VIEW
+    else if (view === 'prs' && window.RepoModule) {
+      const list = window.RepoModule.prs || [];
+      if (list.length > 0) {
+        headers = [
+          'PR ID',
+          'TITLE',
+          'REPOSITORY',
+          'SOURCE BRANCH',
+          'TARGET BRANCH',
+          'CREATOR',
+          'CREATOR EMAIL',
+          'REVIEWERS',
+          'STATUS',
+          'CREATED DATE',
+          'LAST UPDATED',
+          'PR URL'
+        ];
+        rows = list.map(p => [
+          p.prId ? `#${p.prId}` : '',
+          p.rawTitle || p.title || '',
+          p.repo || '',
+          p.source || '',
+          p.target || '',
+          p.creator || '',
+          p.creatorEmail || '',
+          p.reviewers || '',
+          p.status || '',
+          p.createdDate || '',
+          p.lastUpdated || '',
+          p.url || ''
+        ]);
+        entityName = 'pull requests';
+        defaultFilename = `AzureDevOps_PullRequests_${cleanProject}_${timestamp}.csv`;
+      }
+    }
+    // 4. PIPELINES (BUILDS & DEPLOYMENTS) VIEW
+    else if (view === 'pipelines' && window.PipelineModule) {
+      const list = window.PipelineModule.runs || [];
+      if (list.length > 0) {
+        headers = [
+          'PIPELINE NAME',
+          'BUILD NUMBER',
+          'BRANCH',
+          'TRIGGER',
+          'TRIGGERED BY',
+          'BUILD STATUS',
+          'LINKED RELEASE',
+          'CI/CD STATE',
+          'BUILD FINISH TIME',
+          'DEPLOYMENT FINISH TIME',
+          'PIPELINE URL'
+        ];
+        rows = list.map(r => [
+          r.name || '',
+          r.buildNumber || '',
+          r.branch || '',
+          r.trigger || '',
+          r.author || '',
+          r.buildResult || '',
+          r.hasRelease ? `${r.releaseName || ''} (${r.releaseEnvironment || ''})` : '-',
+          r.overallStatusLabel || r.overallCicdState || '',
+          r.buildFinishTime || '-',
+          r.deployFinishTime || '-',
+          r.url || ''
+        ]);
+        entityName = 'pipeline runs';
+        defaultFilename = `AzureDevOps_Pipelines_${cleanProject}_${timestamp}.csv`;
+      }
+    }
+    // 5. AGENT POOLS & QUEUES VIEW
+    else if (view === 'agentpools' && window.AgentPoolModule) {
+      const list = window.AgentPoolModule.pools || [];
+      if (list.length > 0) {
+        headers = [
+          'POOL NAME',
+          'POOL ID',
+          'POOL TYPE',
+          'AUTHOR / CREATOR',
+          'AGENTS CAPACITY',
+          'AGENT VERSION',
+          'HEALTH / STATUS',
+          'PROVISIONING'
+        ];
+        rows = list.map(p => [
+          p.name || '',
+          p.poolId ? `#${p.poolId}` : (p.id ? `#${p.id}` : ''),
+          p.isHosted ? 'Azure Hosted' : 'Self-Hosted',
+          p.authorName || p.author || 'Azure System',
+          p.isHosted ? 'Elastic Cloud' : `${p.onlineAgents || 0} / ${p.size || 0} Online`,
+          p.agentVersion || '-',
+          p.isHosted ? 'Hosted Managed' : (p.onlineAgents > 0 ? `${p.onlineAgents} Online` : 'No Agents Online'),
+          p.autoProvision ? 'Auto-Provisioned' : 'Manual'
+        ]);
+        entityName = 'agent pools';
+        defaultFilename = `AzureDevOps_AgentPools_${cleanProject}_${timestamp}.csv`;
+      }
+    }
+    // 6. SERVICE CONNECTIONS VIEW
+    else if (view === 'serviceconnections' && window.ServiceConnectionModule) {
+      const list = window.ServiceConnectionModule.endpoints || [];
+      if (list.length > 0) {
+        headers = [
+          'CONNECTION NAME',
+          'CONNECTION ID',
+          'CONNECTION TYPE',
+          'PROJECT NAME',
+          'AUTHOR NAME',
+          'AUTHENTICATION TYPE',
+          'CONNECTION STATUS',
+          'SERVICE PRINCIPAL / APP ID',
+          'EXPIRATION DATE',
+          'LAST UPDATED'
+        ];
+        rows = list.map(c => [
+          c.name || '',
+          c.id || '',
+          c.type || '',
+          rawProject || '',
+          c.authorName || 'Platform Managed',
+          c.scheme || '',
+          (c.isReady && !c.isExpired && !c.isDisabled) ? 'Operational / Ready' : 'Action Required / Inactive',
+          c.appId || 'Platform Managed',
+          c.expirationDate || 'No Expiration',
+          c.lastUpdatedDate || 'Synchronized'
+        ]);
+        entityName = 'service connections';
+        defaultFilename = `AzureDevOps_ServiceConnections_${cleanProject}_${timestamp}.csv`;
+      }
+    }
+    // 7. ACCESS & SECURITY GROUPS VIEW
+    else if (view === 'access' && window.AccessModule) {
+      const list = window.AccessModule.items || [];
+      if (list.length > 0) {
+        headers = [
+          'GROUP NAME',
+          'GROUP DESCRIPTION',
+          'GROUP ID / DESCRIPTOR',
+          'PROJECT NAME',
+          'GROUP TYPE',
+          'TOTAL MEMBERS',
+          'ASSIGNED PERMISSIONS',
+          'ACCESS LEVEL'
+        ];
+        rows = list.map(item => [
+          item.GroupName || '',
+          item.GroupDescription || '',
+          item.GroupDescriptor || '',
+          item.ProjectName || rawProject || '',
+          item.GroupType || '',
+          String(item.MembersCount || 0),
+          item.Permissions || '',
+          item.GroupRole || ''
+        ]);
+        entityName = 'access groups';
+        defaultFilename = `AzureDevOps_AccessGroups_${cleanProject}_${timestamp}.csv`;
+      }
+    }
+    // 8. USER ACTIVITY & COMMITS VIEW
+    else if (view === 'activity' && window.ActivityModule) {
+      const list = window.ActivityModule.commits || [];
+      if (list.length > 0) {
+        headers = [
+          'COMMIT ID',
+          'COMMIT MESSAGE',
+          'AUTHOR NAME',
+          'AUTHOR EMAIL',
+          'REPOSITORY NAME',
+          'BRANCH NAME',
+          'COMMIT DATE',
+          'COMMIT URL'
+        ];
+        rows = list.map(c => [
+          c.commitId || '',
+          c.msg || '',
+          c.author || '',
+          c.authorEmail || '',
+          c.repo || '',
+          c.branch || 'main',
+          c.date || '',
+          c.url || ''
+        ]);
+        entityName = 'commits';
+        defaultFilename = `AzureDevOps_UserActivity_${cleanProject}_${timestamp}.csv`;
+      }
+    }
+    // 9. WORK ITEMS & BACKLOG VIEW
+    else if (view === 'workitems' && window.WorkItemModule) {
+      const list = window.WorkItemModule.items || [];
+      if (list.length > 0) {
+        headers = [
+          'WORK ITEM ID',
+          'TITLE',
+          'WORK ITEM TYPE',
+          'ASSIGNED TO',
+          'STATE',
+          'PRIORITY',
+          'AREA PATH',
+          'ITERATION PATH',
+          'CREATED DATE',
+          'UPDATED DATE',
+          'DUE DATE',
+          'WORK ITEM URL'
+        ];
+        rows = list.map(w => [
+          w.id ? `#${w.id}` : '',
+          w.title || '',
+          w.type || '',
+          w.assigned || '',
+          w.state || '',
+          w.priority !== undefined && w.priority !== null ? String(w.priority) : '',
+          w.areaPath || '',
+          w.iterationPath || '',
+          w.createdDate || '',
+          w.updatedDate || '',
+          w.dueDate || '',
+          w.url || ''
+        ]);
+        entityName = 'work items';
+        defaultFilename = `AzureDevOps_WorkItems_${cleanProject}_${timestamp}.csv`;
+      }
+    }
+
+    // FALLBACK: If no active module dataset was available, extract from visible DOM table
+    if (rows.length === 0) {
+      const visibleTable = document.querySelector('#mainDashboard section:not(.hidden) table') || document.querySelector('#mainDashboard table');
+      if (!visibleTable) {
+        this.setStatus('No active data table found to export.', 'warning');
+        return;
+      }
+      let csv = [];
+      visibleTable.querySelectorAll('tr').forEach(row => {
+        let cols = [];
+        row.querySelectorAll('th, td').forEach(c => cols.push(`"${c.innerText.replace(/"/g, '""')}"`));
+        csv.push(cols.join(','));
+      });
+      if (csv.length <= 1) {
+        this.setStatus('No data available to export.', 'warning');
+        return;
+      }
+      const blob = new Blob(['\uFEFF' + csv.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = defaultFilename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(a.href);
+      }, 100);
+      return;
+    }
+
+    // Build complete CSV content with UTF-8 BOM
+    const csvLines = [toCsvRow(headers), ...rows.map(r => toCsvRow(r))];
+    const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `AzureDevOps_Export_${Date.now()}.csv`;
+    a.download = defaultFilename;
+    document.body.appendChild(a);
     a.click();
+    setTimeout(() => {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+    }, 100);
+
+    this.setStatus(`Exported ${rows.length.toLocaleString()} ${entityName} to ${defaultFilename}`, 'success');
   },
 
   escapeHtml(str) {
